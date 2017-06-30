@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Alexandre DA COSTA | Full-stack Javascript lead developer at Paris</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,700" rel="stylesheet">
+
+    <!-- build:css css/style.min.css -->
+    <link rel="stylesheet" href="style.css">
+    <!-- endbuild -->    
+</head>
+<body>
+    <div id="background"></div>
+    <div class="container">
+        <div class="bloc1">
+            <div class="bloc1-picture">
+                <img src="img/alexandre_dacosta_developer_javascript.png" alt="Alexandre DA COSTA, Developer Javascript">
+            </div>
+            <div class="bloc1-about">
+                <h1>Alexandre DA COSTA</h1>
+                <p>
+                    <strong>Full-stack Javascript lead developer</strong> at Paris.<br>
+                    Passion for development and technologies.<br>
+                    Babyfoot addict.<br>
+                </p>
+            </div>
+        </div>
+        <div class="bloc2">
+            <ul>
+                <li>
+                    <a href="https://twitter.com/AlexandreDC94">
+                        <img src="img/svg/twitter.svg" alt="Twitter">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.facebook.com/alexandre.dacosta.562">
+                        <img src="img/svg/facebook.svg" alt="Facebook">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/alexandredacosta1/">
+                        <img src="img/svg/linkdin.svg" alt="Linkdin">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/AlexandreAWE">
+                        <img src="img/svg/github.svg" alt="Github">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://stackoverflow.com/users/2055025/alexandre">
+                        <img src="img/svg/stackoverflow.svg" alt="Stackoverflow">
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        var random = Math.floor(Math.random() * 6) + 1;
+        var randomImage = "url(./img/bg" + random + ".jpg)";
+
+        document.getElementById('background').style.backgroundImage = randomImage;
+    </script>
+</body>
+</html>
