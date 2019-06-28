@@ -34,15 +34,25 @@ body {
         float: left;
         width: 350px;
 
-        h1{
+        h1 {
             font-size: 35px;
         }
+
         p {
             color: rgba(255, 255, 255, 0.5);
             font-weight: 300;
             line-height: 1.5em;
         }
+
+        a {
+            color: rgba(255, 255, 255, .5);
+
+            &:hover {
+                color: white
+            }
+        }
     }
+
     .bloc1-picture {
         float: right;
         height: 150px;
@@ -60,24 +70,28 @@ body {
     position: absolute;
     bottom: 30px;
     left: 10%;
-    
+
     ul {
         list-style: none;
         padding: 0;
-        
+
         li {
             float: left;
             margin-right: 25px;
-            
+
             img {
-                height: 20px;
+                height: 30px;
                 width: auto;
                 opacity: 0.5;
             }
 
-            &:hover img{
+            &:hover img {
                 opacity: 1;
                 cursor: pointer;
+            }
+
+            .gcp-certification-img {
+                height: 38px;
             }
         }
     }
@@ -88,7 +102,8 @@ body {
         width: auto;
         margin-left: 0;
 
-        .bloc1-about, .bloc1-picture {
+        .bloc1-about,
+        .bloc1-picture {
             float: none;
             margin: 0 auto;
         }
@@ -99,9 +114,11 @@ body {
     .bloc1 {
         .bloc1-about {
             width: 285px;
-            h1{
+
+            h1 {
                 font-size: 30px;
             }
+
             p {
                 font-size: 14px;
             }
