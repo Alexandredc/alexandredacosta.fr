@@ -17,7 +17,7 @@ export default function Home() {
                 <p className="font-extralight">Passion for development and technologies.</p>
               </div>
             </div>
-            <div className="h-[200px] w-[200px] overflow-hidden rounded-full bg-green-500">
+            <div className="h-[200px] w-[200px] overflow-hidden rounded-full">
               <Image src="/images/alexandre_da-costa.jpg" height={285} width={232} alt="Photo d'Alexandre DA COSTA" />
             </div>
           </div>
