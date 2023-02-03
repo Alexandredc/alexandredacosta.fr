@@ -8,20 +8,20 @@ export default function Home() {
           <div className="mt-8 flex flex-col-reverse items-center gap-8 sm:mt-32">
             <div>
               <h1 className="text-center">
-                <span className="text-8xl font-bold text-white/80">Alexandre</span>
+                <span className="text-6xl font-bold text-white/80 sm:text-8xl">Alexandre</span>
                 <br />
-                <span className="text-6xl font-thin text-white/80">DA COSTA</span>
+                <span className="text-4xl font-thin text-white/80 sm:text-6xl">DA COSTA</span>
               </h1>
               <div className="mt-4 flex flex-col items-center text-center text-white/60">
                 <p className="font-bold">Senior full stack developer.</p>
                 <p className="font-extralight">Passion for development and technologies.</p>
               </div>
             </div>
-            <div className="h-[200px] w-[200px] overflow-hidden rounded-full">
+            <div className="h-[140px] w-[140px] overflow-hidden rounded-full sm:h-[200px] sm:w-[200px]">
               <Image src="/images/alexandre_da-costa.jpg" height={285} width={232} alt="Photo d'Alexandre DA COSTA" />
             </div>
           </div>
-          <div className="flex items-center justify-center gap-6 py-8">
+          <div className="mb-6 flex items-center justify-center gap-6 py-8">
             <a href="https://twitter.com/AlexandreDC94" target="_blank" rel="noreferrer">
               <Image src="/images/svg/twitter.svg" height="30" width="30" alt="Logo twitter" />
             </a>
