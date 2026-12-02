@@ -1,0 +1,227 @@
+---
+import { homePaths, languages, type Lang, ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].nav;
+---
+
+<header class="hdr">
+  <nav aria-label={t.label}>
+    <a href="#top" class="brand" aria-label={t.home}>
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="3.5" width="21" height="17" rx="4.5" fill="var(--fg)"></rect>
+        <path
+          d="M5.8 9 L8.8 12 L5.8 15"
+          fill="none"
+          stroke="var(--bg)"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+        <path
+          d="M15.2 8.1 C15.668 11.532 15.668 11.532 19.1 12 C15.668 12.468 15.668 12.468 15.2 15.9 C14.732 12.468 14.732 12.468 11.3 12 C14.732 11.532 14.732 11.532 15.2 8.1Z"
+          fill="var(--accent)"
+        ></path>
+      </svg>
+      <span class="brandname">
+        Alexandre Da Costa<span class="caret" aria-hidden="true"></span>
+      </span>
+    </a>
+    <div class="actions">
+      <div class="lang" role="group" aria-label={t.language}>
+        {(Object.keys(languages) as Lang[]).map(l => (
+          <a
+            href={homePaths[l]}
+            hreflang={l}
+            lang={l}
+            aria-current={l === lang ? 'page' : undefined}
+            title={languages[l]}
+            data-lang-link={l}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+      <button
+        type="button"
+        class="theme"
+        data-theme-toggle
+        aria-label={t.themeToLight}
+        data-label-light={t.themeToLight}
+        data-label-dark={t.themeToDark}
+      >
+        <svg
+          class="only-dark"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg
+          class="only-light"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+      <a class="btn btn--sm nav-cta" href="#contact">
+        {t.contact}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--line);
+    background: var(--navbg);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+  }
+
+  nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brandname {
+    font-family: var(--font-mono), 'Geist Mono', ui-monospace, monospace;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 7px;
+    height: 15px;
+    margin-left: 3px;
+    vertical-align: -2px;
+    background: var(--accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .lang {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .lang a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    min-width: 34px;
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--mfg);
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+
+  .lang a:hover {
+    color: var(--fg);
+  }
+
+  .lang a[aria-current] {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .theme {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--mfg);
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+
+  .theme:hover {
+    background: var(--line);
+    border-color: var(--line2);
+    color: var(--fg);
+  }
+
+  :global(.t-dark) .only-light,
+  :global(.t-light) .only-dark {
+    display: none;
+  }
+
+  @media (max-width: 560px) {
+    .nav-cta {
+      display: none;
+    }
+
+    .brandname {
+      font-size: 13px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caret {
+      animation: none;
+    }
+  }
+</style>

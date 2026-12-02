@@ -1,0 +1,778 @@
+---
+import { Image } from 'astro:assets';
+import teachappIcon from '../assets/images/teachapp-icon.png';
+import Arrow from './icons/Arrow.astro';
+import Code from './icons/Code.astro';
+import { links, type Lang, ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].projects;
+const z = t.zeroPing.mock;
+const display = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '');
+---
+
+<section id="projets" class="section" aria-labelledby="projects-title">
+  <div class="container stack">
+    <div class="heading rv" data-rv>
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h2 id="projects-title" class="h2 grad">
+        {t.title}
+      </h2>
+    </div>
+
+    <ul class="projects rv" data-rv>
+      <!-- Teachapp -->
+      <li>
+        <a class="flip" href={links.teachapp} aria-label={t.teachapp.label} data-flip>
+          <div class="flip-in">
+            <div class="face front">
+              <div class="row">
+                <Image src={teachappIcon} alt="" width={44} height={44} densities={[1, 2]} class="ticon" />
+                <span class="badge badge--accent">{t.sideProject}</span>
+              </div>
+              <div class="desc">
+                <h3>Teachapp</h3>
+                <p>{t.teachapp.text}</p>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="shot teachapp" lang="fr">
+                <div class="ta-head">
+                  <Image src={teachappIcon} alt="" width={22} height={22} densities={[1, 2]} class="ta-icon" />
+                  <span class="ta-name">Teachapp</span>
+                  <span class="ta-url">teachapp.fr ↗</span>
+                </div>
+                <span class="ta-tagline">
+                  Une <span class="ta-grad">nouvelle</span> façon de travailler pour les enseignants.
+                </span>
+                <span class="ta-foot">Gratuit · Sans inscription · Données locales</span>
+              </div>
+              <div class="open">
+                <span class="url">{display(links.teachapp)}</span>
+                <span class="go">
+                  {t.open} <Arrow />
+                </span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </li>
+
+      <!-- Octofeed -->
+      <li>
+        <a class="flip" href={links.octofeed} aria-label={t.octofeed.label} data-flip>
+          <div class="flip-in">
+            <div class="face front">
+              <div class="row">
+                <span class="octo-mark">
+                  <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+                    <polygon points="50,12 18,52 50,52" fill="#60A5FA"></polygon>
+                    <polygon points="50,12 82,52 50,52" fill="#1D4ED8"></polygon>
+                    <polygon points="18,52 34,52 22,86" fill="#1D4ED8"></polygon>
+                    <polygon points="42,52 58,52 50,90" fill="#0B1F4D"></polygon>
+                    <polygon points="66,52 82,52 78,86" fill="#1D4ED8"></polygon>
+                    <circle cx="40" cy="40" r="4" fill="#FFFFFF"></circle>
+                    <circle cx="60" cy="40" r="4" fill="#FFFFFF"></circle>
+                  </svg>
+                </span>
+                <span class="badge">
+                  <Code />
+                  {t.openSource}
+                </span>
+              </div>
+              <div class="desc">
+                <h3>Octofeed</h3>
+                <p>{t.octofeed.text}</p>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="shot octo" lang="en">
+                <div class="bar">
+                  <span class="tl tl-r"></span>
+                  <span class="tl tl-y"></span>
+                  <span class="tl tl-g"></span>
+                  <span class="bar-title">Octofeed · session</span>
+                </div>
+                <div class="octo-body">
+                  <div class="octo-row">
+                    <span class="octo-jev">Jev</span>
+                    <span class="dim">6 items for 30 min</span>
+                    <span class="dim">2 / 6</span>
+                  </div>
+                  <div class="octo-progress">
+                    <span class="on"></span>
+                    <span class="on"></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="octo-row">
+                    <span class="octo-src">
+                      <span class="octo-sq"></span>
+                      <strong>Engineering blog</strong>
+                      <span class="faint">· 7 min</span>
+                    </span>
+                    <span class="octo-score">92</span>
+                  </div>
+                  <span class="octo-topic">AI &amp; AGENTS</span>
+                  <span class="octo-title">Coding agents: sandboxing patterns that hold up in production</span>
+                  <span class="octo-sum">Ephemeral containers, per-tool permissions, network allowlists.</span>
+                  <div class="octo-why">
+                    <strong>Why it matters to you</strong> · matches your priority topics.
+                  </div>
+                  <div class="octo-row octo-end">
+                    <span class="dim">Summary is enough</span>
+                    <span class="octo-next">Next →</span>
+                  </div>
+                </div>
+              </div>
+              <div class="open">
+                <span class="url">{display(links.octofeed)}</span>
+                <span class="go">
+                  {t.open} <Arrow />
+                </span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </li>
+
+      <!-- Zéro Ping -->
+      <li>
+        <a class="flip" href={links.zeroPing} aria-label={t.zeroPing.label} data-flip>
+          <div class="flip-in">
+            <div class="face front">
+              <div class="row">
+                <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#1E1B4B"></rect>
+                  <path
+                    d="M16 6.5 A1.6 1.6 0 0 1 17.6 8.1 V8.6 A7 7 0 0 1 23 15.4 V19.5 L25 22.5 H7 L9 19.5 V15.4 A7 7 0 0 1 14.4 8.6 V8.1 A1.6 1.6 0 0 1 16 6.5 Z"
+                    fill="#fff"
+                  ></path>
+                  <path d="M13.5 24.5 A2.6 2.6 0 0 0 18.5 24.5" fill="#fff"></path>
+                  <path d="M7.5 14.6 H24.5" stroke="#C7D2FE" stroke-width="1.2"></path>
+                  <rect x="9.3" y="12.6" width="13.4" height="4.4" rx="2.2" fill="#F97316"></rect>
+                  <path
+                    d="M11.4 14.6 Q12.9 15.8 14.4 14.6 M17.6 14.6 Q19.1 15.8 20.6 14.6"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="1.1"
+                    stroke-linecap="round"
+                  ></path>
+                  <circle cx="16" cy="19.6" r="1" fill="#1E1B4B"></circle>
+                  <circle cx="24.8" cy="7.2" r="1.1" fill="#FDE68A"></circle>
+                  <circle cx="7.4" cy="9" r="0.8" fill="#FDE68A"></circle>
+                </svg>
+                <span class="badge">
+                  <Code />
+                  {t.openSource}
+                </span>
+              </div>
+              <div class="desc">
+                <h3>Zéro Ping</h3>
+                <p>{t.zeroPing.text}</p>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="shot zp">
+                <div class="bar">
+                  <span class="tl tl-r"></span>
+                  <span class="tl tl-y"></span>
+                  <span class="tl tl-g"></span>
+                  <span class="bar-title">localhost:4747 · Zéro Ping</span>
+                </div>
+                <div class="zp-body">
+                  <div class="zp-list">
+                    <span class="zp-h">{z.toReview}</span>
+                    <div class="zp-item zp-item--on">
+                      <span class="zp-meta">
+                        <span>acme/api #233</span>
+                        <span class="zp-score">93</span>
+                      </span>
+                      <span class="zp-name">Add rate limiting to public endpoints</span>
+                    </div>
+                    <div class="zp-item">
+                      <span class="zp-meta">
+                        <span>acme/web #415</span>
+                        <span class="zp-score">66</span>
+                      </span>
+                      <span class="zp-name">Fix flaky checkout test on Safari</span>
+                    </div>
+                    <div class="zp-done">{z.done}</div>
+                  </div>
+                  <div class="zp-detail">
+                    <span class="zp-small">{z.meta}</span>
+                    <span class="zp-title">Add rate limiting to public endpoints</span>
+                    <div class="zp-ai">
+                      <strong>{z.summaryTitle}</strong> · {z.summary}
+                    </div>
+                    <div class="zp-kpis">
+                      <span>
+                        <span class="faint">{z.risk}</span>
+                        <br />
+                        <strong class="c-orange">{z.riskValue}</strong>
+                      </span>
+                      <span>
+                        <span class="faint">{z.effort}</span>
+                        <br />
+                        <strong class="c-green">~30 min</strong>
+                      </span>
+                      <span>
+                        <span class="faint">{z.ready}</span>
+                        <br />
+                        <strong class="c-yellow">{z.readyValue}</strong>
+                      </span>
+                      <span>
+                        <span class="faint">{z.expertise}</span>
+                        <br />
+                        <strong class="c-pink">{z.expertiseValue}</strong>
+                      </span>
+                    </div>
+                    <div class="zp-actions">
+                      <span class="zp-approve">{z.approve}</span>
+                      <span class="zp-changes">{z.requestChanges}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="open">
+                <span class="url">{display(links.zeroPing)}</span>
+                <span class="go">
+                  {t.open} <Arrow />
+                </span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projects {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+  }
+
+  /* Flip card */
+  .flip {
+    display: block;
+    height: 380px;
+    perspective: 1200px;
+    border-radius: 18px;
+  }
+
+  .flip-in {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (hover: hover) {
+    .flip:hover .flip-in {
+      transform: rotateY(180deg);
+    }
+  }
+
+  .flip:focus-visible .flip-in,
+  .flip.is-flipped .flip-in {
+    transform: rotateY(180deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 18px;
+  }
+
+  .front {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .back {
+    transform: rotateY(180deg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--line2);
+    background: var(--card2);
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .row :global(.ticon) {
+    border-radius: 10px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 9999px;
+    border: 1px solid var(--line2);
+    color: var(--mfg);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .badge--accent {
+    border-color: var(--accent);
+    background: var(--glow);
+    color: var(--accent2, var(--accent));
+  }
+
+  :global(.t-light) .badge--accent {
+    color: var(--accent);
+  }
+
+  .desc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .desc p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--mfg);
+  }
+
+  .octo-mark {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #0b1f4d;
+  }
+
+  .open {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .url {
+    color: var(--mfg);
+  }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--fg);
+  }
+
+  /* Previews (product colours, not theme tokens) */
+  .shot {
+    flex: 1;
+    min-height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .faint {
+    opacity: 0.55;
+  }
+
+  .dim {
+    opacity: 0.6;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+
+  .tl {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+  }
+
+  .tl-r {
+    background: #ff5f57;
+  }
+  .tl-y {
+    background: #febc2e;
+  }
+  .tl-g {
+    background: #28c840;
+  }
+
+  .bar-title {
+    margin-left: 8px;
+    font-size: 10px;
+    opacity: 0.6;
+  }
+
+  /* Teachapp */
+  .teachapp {
+    background: #ffd84e;
+    color: #1e2433;
+    padding: 22px;
+    justify-content: space-between;
+    font-family: var(--font-inter), Inter, var(--font-geist), sans-serif;
+  }
+
+  .ta-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ta-head :global(.ta-icon) {
+    border-radius: 6px;
+  }
+
+  .ta-name {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .ta-url {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  .ta-tagline {
+    font-size: 34px;
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+  }
+
+  .ta-grad {
+    background: linear-gradient(90deg, #534fa0, #6c63ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ta-foot {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Octofeed */
+  .octo {
+    border: 1px solid #1e293b;
+    background: #0a1428;
+    color: #e2e8f0;
+  }
+
+  .octo .bar {
+    border-bottom: 1px solid #1e293b;
+  }
+
+  .octo-body {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .octo-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+  }
+
+  .octo-end {
+    margin-top: auto;
+  }
+
+  .octo-jev {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #1e3a8a;
+    color: #bfdbfe;
+    font-weight: 600;
+  }
+
+  .octo-progress {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .octo-progress span {
+    height: 3px;
+    border-radius: 9999px;
+    background: #1e293b;
+  }
+
+  .octo-progress .on {
+    background: #3b82f6;
+  }
+
+  .octo-src {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .octo-src .faint {
+    opacity: 0.5;
+  }
+
+  .octo-sq {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: #7c3aed;
+  }
+
+  .octo-score {
+    padding: 1px 6px;
+    border-radius: 9999px;
+    background: #422006;
+    color: #fdba74;
+    font-weight: 700;
+  }
+
+  .octo-topic {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #c4b5fd;
+  }
+
+  .octo-title {
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .octo-sum {
+    font-size: 10px;
+    line-height: 1.4;
+    opacity: 0.65;
+  }
+
+  .octo-why {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #1e3a8a;
+    background: #0f1d3d;
+    font-size: 10px;
+  }
+
+  .octo-why strong {
+    color: #93c5fd;
+  }
+
+  .octo-next {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #3b82f6;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Zéro Ping */
+  .zp {
+    border: 1px solid #2a2752;
+    background: #13112b;
+    color: #e0e7ff;
+  }
+
+  .zp .bar {
+    border-bottom: 1px solid #2a2752;
+  }
+
+  .zp-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .zp-list {
+    width: 38%;
+    border-right: 1px solid #2a2752;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .zp-h {
+    padding: 8px 10px 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .zp-item {
+    margin: 6px 6px 0;
+    padding: 7px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .zp-item--on {
+    margin-top: 0;
+    border: 1px solid #4c4699;
+    background: #1f1c45;
+  }
+
+  .zp-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+  }
+
+  .zp-meta > span:first-child {
+    opacity: 0.6;
+  }
+
+  .zp-score {
+    color: #fb923c;
+    font-weight: 700;
+  }
+
+  .zp-name {
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .zp-done {
+    margin-top: auto;
+    padding: 8px 10px;
+    font-size: 8px;
+    opacity: 0.5;
+  }
+
+  .zp-detail {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .zp-small {
+    font-size: 8px;
+    opacity: 0.55;
+  }
+
+  .zp-title {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .zp-ai {
+    padding: 6px 7px;
+    border-radius: 6px;
+    background: #241f52;
+    border: 1px solid #3b3680;
+    font-size: 8.5px;
+    line-height: 1.35;
+  }
+
+  .zp-ai strong {
+    color: #c4b5fd;
+  }
+
+  .zp-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    font-size: 8px;
+  }
+
+  .zp-kpis > span {
+    padding: 4px 6px;
+    border-radius: 5px;
+    background: #1c1a3d;
+  }
+
+  .c-orange {
+    color: #fb923c;
+  }
+  .c-green {
+    color: #86efac;
+  }
+  .c-yellow {
+    color: #fcd34d;
+  }
+  .c-pink {
+    color: #f9a8d4;
+  }
+
+  .zp-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: auto;
+    font-size: 8.5px;
+  }
+
+  .zp-approve {
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #c7d2fe;
+    color: #1e1b4b;
+    font-weight: 700;
+  }
+
+  .zp-changes {
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid #3b3680;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-in {
+      transition: none;
+    }
+  }
+</style>
