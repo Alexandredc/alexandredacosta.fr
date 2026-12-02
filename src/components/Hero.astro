@@ -1,0 +1,419 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/images/alexandre-da-costa.jpg';
+import { links, type Lang, ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].hero;
+---
+
+<section id="top" class="hero">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow breathe" aria-hidden="true"></div>
+  <div class="spot" id="spot" aria-hidden="true"></div>
+
+  <div class="inner">
+    <div class="ring up d1">
+      <div class="id">
+        <span class="avatar">
+          <Image src={photo} alt={t.photoAlt} width={48} height={48} densities={[1, 2]} loading="eager" />
+        </span>
+        <span class="who">
+          <span class="name">Alexandre Da Costa</span>
+          <span class="role">{t.role}</span>
+        </span>
+      </div>
+    </div>
+
+    <h1 class="lbs up d2" aria-label="Lead. Build. Scale.">
+      {t.words.map((w, i) => (
+        <>
+          {i > 0 && <span class="sep" aria-hidden="true" />}
+          <span class="word" aria-hidden="true">
+            <span class={`shine shine--${i + 1}`}>{w.word}</span>
+            <span class="caption">{w.caption}</span>
+          </span>
+        </>
+      ))}
+    </h1>
+
+    <p class="lead up d3">{t.lead}</p>
+
+    <div class="ctas up d4">
+      <a class="btn" href={links.linkedin} rel="me">
+        {t.primary}
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+      <a class="ghost" href="#roles">
+        {t.secondary}
+      </a>
+    </div>
+  </div>
+
+  <ul class="stats up d5" aria-label={t.statsLabel}>
+    {t.stats.map(s => (
+      <li>
+        <span class="num">
+          <span class="count" data-count={s.value}>
+            {s.value}
+          </span>
+          +
+        </span>
+        <span class="label">{s.label}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow-x: clip;
+    padding: clamp(96px, 14vw, 176px) 24px clamp(80px, 10vw, 128px);
+    text-align: center;
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .glow {
+    top: -260px;
+  }
+
+  /* Cursor spotlight: moved with transform only (compositor), see scripts/main.ts */
+  .spot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 720px;
+    height: 720px;
+    margin: -360px 0 0 -360px;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    pointer-events: none;
+    transform: translate(50vw, 300px);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+
+  .inner {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  /* Identity pill with rotating border */
+  .ring {
+    position: relative;
+    display: inline-flex;
+    padding: 1px;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: var(--line2);
+  }
+
+  .ring::before {
+    content: '';
+    position: absolute;
+    inset: -200%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0 70%,
+      var(--accent) 80%,
+      var(--accent2, var(--accent)) 85%,
+      transparent 95%
+    );
+    animation: ringrot 4s linear infinite;
+  }
+
+  @keyframes ringrot {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .id {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 22px 6px 6px;
+    border-radius: 9999px;
+    background: var(--card);
+    text-align: left;
+  }
+
+  .avatar {
+    display: inline-flex;
+    width: 52px;
+    height: 52px;
+    flex: none;
+    padding: 2px;
+    border-radius: 9999px;
+    background: conic-gradient(from 200deg, var(--accent), transparent 40%, var(--line2) 70%, var(--accent));
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    object-fit: cover;
+    background: var(--bg);
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.25;
+  }
+
+  .name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+
+  .role {
+    font-size: 13px;
+    color: var(--mfg);
+  }
+
+  /* Lead. Build. Scale. */
+  .lbs {
+    margin: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px clamp(20px, 3.5vw, 48px);
+    font-size: clamp(44px, 7.6vw, 112px);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+  }
+
+  .word {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .caption {
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sfg);
+  }
+
+  .sep {
+    width: 1px;
+    align-self: stretch;
+    margin: 0.12em 0 34px;
+    background: linear-gradient(180deg, transparent, var(--line2), transparent);
+  }
+
+  .shine {
+    background: linear-gradient(
+      110deg,
+      var(--fgdim) 30%,
+      var(--fg) 46%,
+      var(--accent2) 50%,
+      var(--fg) 54%,
+      var(--fgdim) 70%
+    );
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: 7s linear infinite;
+  }
+
+  /*
+   * The light sweeps word by word (1.1 s, 1.5 s, 1.9 s after load), then every 7 s.
+   * The offset is built into each keyframe set instead of an animation-delay: a delayed
+   * animation makes Chrome report the hero words as painted only when it starts (LCP ~2 s).
+   */
+  .shine--1 {
+    animation-name: shine-1;
+  }
+  .shine--2 {
+    animation-name: shine-2;
+  }
+  .shine--3 {
+    animation-name: shine-3;
+  }
+
+  @keyframes shine-1 {
+    0%,
+    15.714% {
+      background-position: 130% 0;
+      animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+    }
+    75.714%,
+    100% {
+      background-position: -30% 0;
+    }
+  }
+
+  @keyframes shine-2 {
+    0%,
+    21.429% {
+      background-position: 130% 0;
+      animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+    }
+    81.429%,
+    100% {
+      background-position: -30% 0;
+    }
+  }
+
+  @keyframes shine-3 {
+    0%,
+    27.143% {
+      background-position: 130% 0;
+      animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+    }
+    87.143%,
+    100% {
+      background-position: -30% 0;
+    }
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 620px;
+    font-size: clamp(17px, 1.6vw, 20px);
+    line-height: 1.55;
+    color: var(--mfg);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  /* Stats strip */
+  .stats {
+    position: relative;
+    max-width: 1072px;
+    margin: clamp(72px, 9vw, 112px) auto 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .stats li {
+    padding: 28px;
+    border-right: 1px solid var(--line);
+  }
+
+  .stats li:last-child {
+    border-right: 0;
+  }
+
+  /* Flex: the whitespace the formatter leaves between the number and "+" is not rendered */
+  .num {
+    display: flex;
+    align-items: baseline;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Fixed width while counting: no layout shift */
+  .count {
+    min-width: calc(2ch - 0.08em); /* two tabular digits, minus the -0.04em tracking of each */
+    text-align: right;
+  }
+
+  .label {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--mfg);
+  }
+
+  @media (max-width: 640px) {
+    .lbs {
+      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 68px;
+    }
+
+    .sep {
+      display: none;
+    }
+
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats li {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring::before,
+    .spot {
+      animation: none;
+      transition: none;
+    }
+
+    .shine {
+      animation: none;
+      background: var(--hl);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  }
+</style>

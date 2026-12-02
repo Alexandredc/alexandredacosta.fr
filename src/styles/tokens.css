@@ -1,0 +1,44 @@
+/* Design tokens: every colour of both themes (source: portfolio kit, design/tokens.css) */
+:root,
+.t-dark {
+  --bg: #08090a;
+  --bg2: #0f1011;
+  --card: #0d0e10;
+  --fg: #f7f8f8;
+  --mfg: #8a8f98;
+  --sfg: #7a7f88; /* kit: #62666d, lightened to reach WCAG AA (4.5:1) on --card and --bg2 */
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.14);
+  --accent: #7c86ff;
+  --glow: rgba(124, 134, 255, 0.2);
+  --btn: #f7f8f8;
+  --btnfg: #08090a;
+  --hl: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.62) 100%);
+  --grid: rgba(255, 255, 255, 0.035);
+  --navbg: rgba(8, 9, 10, 0.72);
+  --card2: #121316;
+  --fgdim: rgba(247, 248, 248, 0.5);
+  --accent2: #b4baff;
+  --wvbg: #0f1a3d;
+}
+.t-light {
+  --bg: #fcfcfd;
+  --bg2: #f4f5f7;
+  --card: #ffffff;
+  --fg: #0b0c0e;
+  --mfg: #5f646d;
+  --sfg: #6b7079;
+  --line: rgba(0, 0, 0, 0.08);
+  --line2: rgba(0, 0, 0, 0.14);
+  --accent: #4b55e6;
+  --glow: rgba(75, 85, 230, 0.14);
+  --btn: #0b0c0e;
+  --btnfg: #ffffff;
+  --hl: linear-gradient(180deg, #0b0c0e 0%, rgba(11, 12, 14, 0.62) 100%);
+  --grid: rgba(0, 0, 0, 0.04);
+  --navbg: rgba(252, 252, 253, 0.78);
+  --card2: #f6f7f9;
+  --fgdim: rgba(11, 12, 14, 0.45);
+  --accent2: #7d85f0;
+  --wvbg: #ffffff;
+}

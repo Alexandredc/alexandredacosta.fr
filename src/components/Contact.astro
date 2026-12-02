@@ -1,0 +1,73 @@
+---
+import { links, type Lang, ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+---
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="glow breathe" aria-hidden="true"></div>
+  <div class="inner rv" data-rv>
+    <h2 id="contact-title" class="title grad" lang="en">
+      {t.title}
+    </h2>
+    <p>{t.text}</p>
+    <div class="ctas">
+      <a class="btn" href={links.linkedin} rel="me">
+        {t.linkedin}
+      </a>
+      <a class="ghost" href={links.github} rel="me">
+        {t.github}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glow {
+    bottom: -320px;
+  }
+
+  .inner {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(112px, 14vw, 176px) 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .title {
+    margin: 0;
+    font-size: clamp(44px, 7vw, 88px);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.055em;
+  }
+
+  p {
+    margin: 0;
+    max-width: 520px;
+    color: var(--mfg);
+    font-size: 18px;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>

@@ -1,38 +1,41 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# alexandredacosta.fr
 
-## Getting Started
+Personal site of Alexandre Da Costa, Senior Engineering Manager & Principal Engineer.
 
-First, run the development server:
+Static site built with [Astro](https://astro.build): pages are rendered at build time, no framework runs in the browser. Deployed on Vercel.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+## Commands
+
+| Command           | Action                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `npm install`     | Install dependencies (Node ≥ 22.23)                            |
+| `npm run dev`     | Dev server on `http://localhost:4321`                          |
+| `npm run build`   | Build the static site into `dist/`                             |
+| `npm run preview` | Serve `dist/` locally                                          |
+| `npm run check`   | Type-check `.astro` and `.ts` files                            |
+| `npm test`        | Unit tests, plus checks on `dist/` (run `npm run build` first) |
+| `npm run format`  | Format with Prettier                                           |
+
+## Structure
+
+```
+src/
+├── i18n/ui.ts          # every string, in `en` and `fr`, and the external links
+├── layouts/Base.astro  # <head>: SEO, Open Graph, JSON-LD, hreflang, theme, Google Analytics
+├── components/         # one component per section (Header, Hero, Roles, Situation, Projects, Contact, Footer)
+├── pages/              # `/` (English, default) and `/fr/`
+├── scripts/            # client script: theme toggle, spotlight, counters, scroll reveal, touch flip
+├── styles/             # design tokens (both themes) and shared styles
+└── assets/             # fonts and images processed by Astro (hashed, cached for a year)
+public/                 # files served as-is: favicon, Open Graph image, Weavenn logos, robots.txt
+tests/                  # node:test suites (dictionary, motion helpers, built pages)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Notes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- **Languages**: English at `/`, French at `/fr/`. Each language is a real pre-rendered page with its own `canonical`, `hreflang` alternates and sitemap entry. Add a string in both dictionaries of `src/i18n/ui.ts`: a test fails when the keys differ.
+- **Theme**: dark by default, the visitor's choice is stored in `localStorage('theme')` and applied by an inline script in `<head>` before the first paint.
+- **Analytics**: Google Analytics 4 (`G-K0JHTS4FW6`). Commands are queued immediately; `gtag.js` loads once the page is idle, so it never delays rendering.
+- **Motion**: every animation has a `prefers-reduced-motion: reduce` fallback. The hero entrance starts at `opacity: 0.01` and the light sweep on "Lead. Build. Scale." has its offsets built into the keyframes: both keep the hero text as the Largest Contentful Paint at first render (see comments in the code).
+- **Open Graph images**: `public/og-image.jpg` (English) and `public/og-image-fr.jpg` are 1200×630 captures of the dark hero. Regenerate them when the hero changes.
+- **Fonts**: the files in `src/assets/fonts/` are subsets of the design kit's fonts (Latin only, used weights only). Re-run `scripts/subset-fonts.py` when the site uses new characters or weights; its docstring explains how.

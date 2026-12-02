@@ -1,0 +1,305 @@
+---
+import { links, type Lang, ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].situation;
+---
+
+<section id="situation" class="section" aria-labelledby="situation-title">
+  <div class="container">
+    <div class="collab rv" data-rv>
+      <div class="halo" aria-hidden="true"></div>
+      <div class="text">
+        <span class="eyebrow">{t.eyebrow}</span>
+        <h2 id="situation-title" class="title grad">
+          Converteo <span class="x">×</span> Weavenn
+        </h2>
+        <!-- prettier-ignore -->
+        <p>{t.before}<a class="ext" href={links.converteo}>Converteo</a>{t.middle}<a class="ext" href={links.weavenn}>Weavenn</a>{t.after}</p>
+        <div class="pills">
+          <a class="pill" href={links.converteo}>
+            <span class="dot dot--converteo"></span>
+            {t.employer} <span aria-hidden="true">↗</span>
+          </a>
+          <a class="pill" href={links.weavenn}>
+            <span class="dot dot--weavenn"></span>
+            {t.mission} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <svg viewBox="0 0 400 240" preserveAspectRatio="none">
+          <path d="M90 120 C 160 30, 240 210, 310 120" fill="none" stroke="var(--line2)" stroke-width="1.5"></path>
+          <path
+            class="flow flow--a"
+            d="M90 120 C 160 30, 240 210, 310 120"
+            fill="none"
+            stroke="#2BD6D9"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="6 14"
+          ></path>
+          <path
+            class="flow flow--b"
+            d="M90 120 C 160 210, 240 30, 310 120"
+            fill="none"
+            stroke="#26AAE4"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="6 14"
+          ></path>
+        </svg>
+        <div class="tile tile--a">
+          <svg width="40" height="35" viewBox="0 0 39 34">
+            <path
+              d="M38.7194 0.0615234H32.1298L21.7973 10.2425C20.8162 11.2054 20.0563 12.3701 19.57 13.6559C18.1664 6.61158 12.2424 0.0615234 1.04007 0.0615234H0.414062V8.27216H0.76331C8.3743 8.35783 11.076 13.0496 11.076 17.0034C11.076 20.9571 8.3743 25.6489 0.76331 25.7346H0.414062V33.9387H1.04007C12.2424 33.9387 18.173 27.3886 19.57 20.3443C20.0587 21.6289 20.8183 22.7931 21.7973 23.7577L32.1364 33.9387H38.726V27.4084L28.1497 17.0034L38.693 6.5984L38.7194 0.0615234Z"
+              fill="#2BD6D9"
+            ></path>
+          </svg>
+        </div>
+        <div class="cross">×</div>
+        <div class="tile tile--b">
+          <img
+            class="wv-color"
+            src="/assets/weavenn-logo-short.svg"
+            alt=""
+            width="52"
+            height="51"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            class="wv-white"
+            src="/assets/weavenn-logo-short-white.svg"
+            alt=""
+            width="52"
+            height="51"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .collab {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding: clamp(32px, 4.5vw, 56px);
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    overflow: hidden;
+  }
+
+  .halo {
+    position: absolute;
+    right: -120px;
+    top: -160px;
+    width: 520px;
+    height: 520px;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgba(43, 214, 217, 0.12), transparent);
+    pointer-events: none;
+  }
+
+  .text {
+    position: relative;
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .title {
+    margin: 0;
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.04;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+
+  /* Own colour: the parent's clipped gradient does not paint into this span. */
+  .x {
+    font-weight: 300;
+    color: var(--fg);
+    -webkit-text-fill-color: currentColor;
+    opacity: 0.6;
+  }
+
+  p {
+    margin: 0;
+    max-width: 480px;
+    color: var(--mfg);
+    font-size: 17px;
+  }
+
+  .ext {
+    color: var(--fg);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--line2);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s;
+  }
+
+  .ext:hover {
+    text-decoration-color: var(--fg);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--line2);
+    font-size: 13px;
+    color: var(--mfg);
+    transition:
+      border-color 0.15s,
+      color 0.15s;
+  }
+
+  .pill:hover {
+    border-color: var(--fg);
+    color: var(--fg);
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+  }
+
+  .dot--converteo {
+    background: #2bd6d9;
+  }
+
+  .dot--weavenn {
+    background: #26aae4;
+  }
+
+  /* Collaboration visual */
+  .visual {
+    position: relative;
+    flex: 1 1 360px;
+    min-width: 0;
+    height: 240px;
+  }
+
+  .visual > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .flow--a {
+    animation: flow 2.4s linear infinite;
+  }
+
+  .flow--b {
+    animation: flow 3.2s linear infinite reverse;
+  }
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -80;
+    }
+  }
+
+  .tile {
+    position: absolute;
+    top: 50%;
+    width: 108px;
+    height: 108px;
+    margin-top: -54px;
+    border-radius: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: bob 6s ease-in-out infinite;
+  }
+
+  .tile--a {
+    left: 4%;
+    background: #0d1b2a;
+    border: 1px solid rgba(43, 214, 217, 0.35);
+    box-shadow: 0 20px 40px -18px rgba(43, 214, 217, 0.45);
+  }
+
+  .tile--b {
+    right: 4%;
+    background: var(--wvbg);
+    border: 1px solid rgba(38, 170, 228, 0.35);
+    box-shadow: 0 20px 40px -18px rgba(38, 170, 228, 0.45);
+    animation-delay: -3s;
+  }
+
+  @keyframes bob {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+
+  .collab:hover .tile--a {
+    transform: translateX(24px) rotate(-4deg);
+  }
+
+  .collab:hover .tile--b {
+    transform: translateX(-24px) rotate(4deg);
+  }
+
+  :global(.t-dark) .wv-color,
+  :global(.t-light) .wv-white {
+    display: none;
+  }
+
+  .cross {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border-radius: 9999px;
+    background: var(--bg);
+    border: 1px solid var(--line2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--fg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow--a,
+    .flow--b,
+    .tile {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>
